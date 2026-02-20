@@ -25,6 +25,7 @@ setup(
     entry_points={
         'console_scripts': [
             'object_pose_estimator = pose_estimation_cobot.object_pose_estimator:main',
+            'segmentation = pose_estimation_cobot.segmentation:main',
         ],
     },
 )
