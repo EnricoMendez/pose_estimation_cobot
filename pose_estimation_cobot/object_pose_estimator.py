@@ -91,6 +91,7 @@ class Object_pose_estimator(Node):
             return
 
         try:
+            self.get_logger().info("Image received", once=True)
             color_bgr = self.bridge.imgmsg_to_cv2(
                 self.latest_color, desired_encoding='bgr8'
             )

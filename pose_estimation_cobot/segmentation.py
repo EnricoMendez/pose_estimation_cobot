@@ -47,6 +47,7 @@ class Segmentation(Node):
 
         try:
             # Convert ROS Image to OpenCV BGR image.
+            self.get_logger().info("Image received", once=True)
             bgr_img = self.bridge.imgmsg_to_cv2(self.org_img, desired_encoding="bgr8")
         except CvBridgeError as exc:
             self.get_logger().error(f"Failed to convert ROS image to cv2: {exc}")
