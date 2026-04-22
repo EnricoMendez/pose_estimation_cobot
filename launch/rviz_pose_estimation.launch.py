@@ -100,6 +100,11 @@ def generate_launch_description():
         ),
         description='RViz config file path',
     )
+    max_tf_fallback_age_sec_arg = DeclareLaunchArgument(
+        'max_tf_fallback_age_sec',
+        default_value='10.0',
+        description='Maximum age in seconds for using the latest available TF fallback',
+    )
 
     realsense_launch = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
@@ -150,6 +155,11 @@ def generate_launch_description():
         executable='object_pose_estimator',
         name='object_pose_estimator',
         output='screen',
+        parameters=[
+            {
+                'max_tf_fallback_age_sec': LaunchConfiguration('max_tf_fallback_age_sec'),
+            }
+        ],
     )
 
     rviz_node = Node(
@@ -165,6 +175,7 @@ def generate_launch_description():
         add_gripper_arg,
         calibration_file_arg,
         rviz_config_file_arg,
+        max_tf_fallback_age_sec_arg,
         realsense_launch,
         xarm_launch,
         segmentation_node,
