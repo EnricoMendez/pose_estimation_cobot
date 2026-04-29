@@ -106,23 +106,21 @@ def generate_launch_description():
         description='Maximum age in seconds for using the latest available TF fallback',
     )
 
-    realsense_launch = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(
-            PathJoinSubstitution(
-                [
-                    FindPackageShare('realsense2_camera'),
-                    'launch',
-                    'rs_launch.py',
-                ]
-            )
-        ),
-        launch_arguments={
-            'depth_module.depth_profile': '640x480x15',
-            'depth_module.color_profile': '640x480x15',
-            'align_depth.enable': 'true',
-            'enable_sync': 'true',
-            'pointcloud.enable': 'false',
-        }.items(),
+    realsense_node = Node(
+        package='realsense2_camera',
+        executable='realsense2_camera_node',
+        name='camera',
+        namespace='camera',
+        output='screen',
+        parameters=[
+            {
+                'depth_module.depth_profile': '640x480x15',
+                'rgb_camera.color_profile': '640x480x15',
+                'align_depth.enable': True,
+                'enable_sync': True,
+                'pointcloud.enable': False,
+            }
+        ],
     )
 
     xarm_launch = IncludeLaunchDescription(
@@ -176,7 +174,7 @@ def generate_launch_description():
         calibration_file_arg,
         rviz_config_file_arg,
         max_tf_fallback_age_sec_arg,
-        realsense_launch,
+        realsense_node,
         xarm_launch,
         segmentation_node,
         object_pose_estimator_node,
