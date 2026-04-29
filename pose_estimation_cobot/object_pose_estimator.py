@@ -21,7 +21,7 @@ class Object_pose_estimator(Node):
         self.bridge = CvBridge()
 
         # Define constants
-        self.declare_parameter('color_topic', '/camera/camera/color/image_rect_raw')
+        self.declare_parameter('color_topic', '/camera/camera/color/image_raw')
         self.declare_parameter(
             'depth_topic', '/camera/camera/aligned_depth_to_color/image_raw'
         )
