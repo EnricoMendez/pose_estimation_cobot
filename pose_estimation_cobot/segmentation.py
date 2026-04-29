@@ -28,8 +28,10 @@ class Segmentation(Node):
         )
 
         # Create subscribers
+        self.declare_parameter("color_topic", "/camera/camera/color/image_raw")
+        color_topic = str(self.get_parameter("color_topic").value)
         self.sub_img = self.create_subscription(
-            Image, "camera/camera/color/image_rect_raw", self.img_callback, 10
+            Image, color_topic, self.img_callback, 10
         )
 
         # Timer
